@@ -9,21 +9,24 @@ name: release
 # Use the manual "Run workflow" button (workflow_dispatch) with dry-run = true to preview the
 # next version on any branch without publishing anything.
 
-on:
-  # Every merge to a release branch publishes automatically (1.0.0 was cut manually via
-  # workflow_dispatch; ongoing releases are push-driven). Non-releasing commit types
-  # (ci/docs/chore/...) compute "no release" and publish nothing, so this is safe to leave on.
-  push:
-    branches:
-      - main
-      - beta
-      - alpha
-  workflow_dispatch:
-    inputs:
-      dry-run:
-        description: 'Preview the next release without publishing'
-        type: boolean
-        default: true
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   # Every merge to a release branch publishes automatically (1.0.0 was cut manually via
+#   # workflow_dispatch; ongoing releases are push-driven). Non-releasing commit types
+#   # (ci/docs/chore/...) compute "no release" and publish nothing, so this is safe to leave on.
+#   push:
+#     branches:
+#       - main
+#       - beta
+#       - alpha
+#   workflow_dispatch:
+#     inputs:
+#       dry-run:
+#         description: 'Preview the next release without publishing'
+#         type: boolean
+#         default: true
+on: workflow_dispatch
 
 # Read-only by default; the release job opts into the write scopes it needs. Without this, jobs
 # inherit the repository's default token scopes, so verify would run with more access than it uses.
