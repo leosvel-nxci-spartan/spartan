@@ -96,5 +96,7 @@
 			}
 		}
 	],
-	"analytics": false
+	"analytics": false,
+	"nxCloudId": "6b11337fd1dd68ca07d8a2e7",
+	"nxCloudUrl": "https://staging.nx.app"
 }
