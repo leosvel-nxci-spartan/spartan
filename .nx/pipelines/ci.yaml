@@ -25,6 +25,10 @@ workflows:
       - name: 'Check formatting'
         script: |
           pnpm exec nx format:check
+      # From .github/workflows/ci.yml (job unit)
+      - name: 'Install Playwright Chromium'
+        script: |
+          pnpm exec playwright install --with-deps chromium
       # From .github/workflows/ci.yml (job format-and-lint); .github/workflows/ci.yml (job build); .github/workflows/ci.yml (job unit)
       - name: 'Run affected lint, build, test'
         script: |
