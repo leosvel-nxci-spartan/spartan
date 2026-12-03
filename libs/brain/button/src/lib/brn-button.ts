@@ -19,6 +19,7 @@ export class BrnButton {
 	private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
 	constructor() {
+		// Anchors have no native disabled state, so block their clicks here
 		if (this._isAnchor) {
 			fromEvent(this._elementRef.nativeElement, 'click')
 				.pipe(
