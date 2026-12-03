@@ -1,10 +1,13 @@
 name: ci
 
-on:
-  push:
-    branches:
-      - main
-  pull_request: {}
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   push:
+#     branches:
+#       - main
+#   pull_request: {}
+on: workflow_dispatch
 
 # Cancel superseded runs on the same ref (e.g. rapid pushes / force-pushes to a PR) so CI minutes
 # are not spent finishing builds that are already out of date.

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml, .github/workflows/cli-smoke.yml).
+# Review the steps before merging.
+triggers:
+  pull-requests:
+    event: PR
+    branches: ['main']
+  pushes:
+    event: PUSH
+    branches: ['main']
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Tasks run on this one machine, which fits most workspaces.
+    # For a large workspace, uncomment workers to add 3 more machines like this one.
+    # They start with every run: large runs can finish sooner, and runs usually use more credits.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    # workers: 3
+    # Not carried over from GitHub Actions: actions (wagoid/commitlint-github-action).
+    env:
+      NODE_OPTIONS: '--max-old-space-size=6000'
+    steps:
+      # From .github/workflows/ci.yml (job format-and-lint)
+      - name: 'Check formatting'
+        script: |
+          pnpm exec nx format:check
+      # From .github/workflows/ci.yml (job unit)
+      - name: 'Install Playwright Chromium'
+        script: |
+          pnpm exec playwright install --with-deps chromium
+      # From .github/workflows/ci.yml (job format-and-lint); .github/workflows/ci.yml (job build); .github/workflows/ci.yml (job unit)
+      - name: 'Run affected lint, build, test'
+        script: |
+          pnpm exec nx affected -t lint build test
+      # From .github/workflows/ci.yml (job e2e)
+      - name: 'Run affected e2e'
+        script: |
+          pnpm exec nx affected -t e2e --configuration=ci --exclude=trpc-app-e2e
+      # From .github/workflows/cli-smoke.yml (job setup-matrix)
+      - name: 'Run smoke for cli-smoke'
+        script: |
+          pnpm exec nx run-many -t smoke -p cli-smoke
